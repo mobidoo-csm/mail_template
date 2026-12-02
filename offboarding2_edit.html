@@ -151,7 +151,7 @@
             </div>
 
             <div class="section">
-                <span class="section-label">Delivery Mode</span>
+                <span class="section-label">전달 방식</span>
                 <div class="mode-selector">
                     <button class="mode-btn active" id="mode-sftp" onclick="setMode('sftp')">SFTP 전달</button>
                     <button class="mode-btn" id="mode-file" onclick="setMode('file')">파일 직접 첨부</button>
@@ -165,7 +165,7 @@
             </div>
 
             <div id="sftp-settings" class="section">
-                <span class="section-label">SFTP Connection Settings</span>
+                <span class="section-label">SFTP 접속 정보</span>
                 <div class="input-group"><label>파트너 ID (자동 조합용)</label><input type="text" id="i-partner-id" placeholder="Partner ID 입력" oninput="syncAll()"></div>
                 <div class="input-group"><label>호스트 이름</label><input type="text" id="i-sftp-host" value="sftp-partner.sauce.im" oninput="syncAll()"></div>
                 <div class="input-group"><label>포트 번호</label><input type="text" id="i-sftp-port" value="22" oninput="syncAll()"></div>
@@ -174,7 +174,7 @@
             </div>
 
             <div class="section">
-                <span class="section-label">Actions</span>
+                <span class="section-label">메일 본문</span>
                 <button class="btn btn-orange" onclick="copyMail()">메일 본문 복사하기</button>
                 <div class="help-text">복사 후 메일 창에 붙여넣기(Ctrl+V) 하세요.</div>
             </div>
