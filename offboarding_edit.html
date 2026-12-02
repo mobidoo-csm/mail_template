@@ -224,21 +224,21 @@
             </div>
 
             <div class="section">
-                <span class="section-label">Schedule Settings</span>
+                <span class="section-label">일정 정보</span>
                 <div class="input-group"><label>계약 종료일</label><input type="date" id="i-contract-end" oninput="syncAll()"></div>
                 <div class="input-group"><label>서비스 종료일 (도입부 자동연동)</label><input type="date" id="i-service-end" oninput="syncAll()"></div>
                 <div class="input-group"><label>회신 기한 (기본: 오늘+7영업일)</label><input type="date" id="i-deadline" oninput="syncAll()"></div>
             </div>
 
             <div class="section">
-                <span class="section-label">Service Blocks</span>
+                <span class="section-label">서비스별 안내</span>
                 <label class="check-item"><input type="checkbox" id="check-live" checked onchange="toggleBlock('p-block-live', this)"> 소스라이브 포함</label>
                 <label class="check-item"><input type="checkbox" id="check-clip" checked onchange="toggleBlock('p-block-clip', this)"> 소스클립 포함</label>
                 <label class="check-item"><input type="checkbox" id="check-link" checked onchange="toggleBlock('p-block-link', this)"> 소스링크 포함</label>
             </div>
 
             <div class="section">
-                <span class="section-label">Additional Requests</span>
+                <span class="section-label">추가 요청</span>
                 <label class="check-item"><input type="checkbox" id="check-exposure" onchange="toggleBlock('p-exposure-block', this)"> <b>[요청 시]</b> 계정 유지 및 영상 노출 기간 포함</label>
                 <div id="exposure-input-wrap" style="display:none; padding-left: 28px;">
                     <div class="input-group"><label>계정 노출 유지 기한</label><input type="date" id="i-exposure-end" oninput="syncAll()"></div>
@@ -246,7 +246,7 @@
             </div>
 
             <div class="section">
-                <span class="section-label">Actions</span>
+                <span class="section-label">메일 본문</span>
                 <button class="btn btn-orange" onclick="copyMail()">메일 본문 복사하기</button>
                 <div class="help-text">복사 후 메일 창에 붙여넣기(Ctrl+V) 하세요.</div>
             </div>

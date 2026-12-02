@@ -106,6 +106,19 @@
         .btn-dark { background-color: var(--btn-dark); color: white; padding: 10px; font-size: 13px; }
         .btn-dark:hover { background-color: var(--btn-dark-hover); transform: translateY(-1px); }
 
+        .section-desc {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        .input-row { display: flex; gap: 8px; }
+        .btn-gen { width: 80px; padding: 0; background-color: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .btn-gen:hover { background-color: #e2e8f0; }
+
         .help-text { font-size: 12px; color: var(--text-sub); text-align: center; margin-top: 15px; line-height: 1.6; }
 
         #toast {
@@ -284,31 +297,41 @@
             </div>
 
             <div class="section">
-                <span class="section-label">Account & Auth Details</span>
+                <span class="section-label">계정 정보</span>
                 <div class="input-group">
-                    <label>파트너 아이디 (접속 URL 연동)</label>
-                    <input type="text" id="input-partner-id" placeholder="Partner ID (예: mobidoo)" oninput="sync()">
+                    <label>파트너 아이디</label>
+                    <span class="section-desc">* 크리에이터 페이지 접속 URL에 연동됩니다</span>
+                    <input type="text" id="input-partner-id" placeholder="Partner ID 입력" oninput="sync()">
                 </div>
                 <div class="input-group">
                     <label>계정 아이디</label>
-                    <input type="text" id="input-account-id" placeholder="Account ID" oninput="sync()">
+                    <input type="text" id="input-account-id" placeholder="Account ID 입력" oninput="sync()">
                 </div>
                 <div class="input-group">
                     <label>비밀번호</label>
-                    <input type="text" id="input-password" placeholder="비밀번호 입력" oninput="sync()">
-                </div>
-                <div class="input-group">
-                    <label>WEB SDK 토큰</label>
-                    <input type="text" id="input-web-token" placeholder="Web SDK Token" oninput="sync()">
-                </div>
-                <div class="input-group">
-                    <label>APP SDK 토큰</label>
-                    <input type="text" id="input-app-token" placeholder="App SDK Token" oninput="sync()">
+                    <span class="section-desc">* 생성 버튼 클릭 시 8~10자리 난수로 생성<br>
+                        * 원하는 비밀번호로 직접 입력도 가능</span>
+                    <div class="input-row">
+                        <input type="text" id="input-password" placeholder="비밀번호 입력" oninput="sync()">
+                        <button class="btn-gen" onclick="generatePw()">🎲 생성</button>
+                    </div>
                 </div>
             </div>
 
             <div class="section">
-                <span class="section-label">Actions</span>
+                <span class="section-label">인증 토큰 정보</span>
+                <div class="input-group">
+                    <label>WEB SDK 토큰</label>
+                    <input type="text" id="input-web-token" placeholder="Web SDK Token 입력" oninput="sync()">
+                </div>
+                <div class="input-group">
+                    <label>APP SDK 토큰</label>
+                    <input type="text" id="input-app-token" placeholder="App SDK Token 입력" oninput="sync()">
+                </div>
+            </div>
+
+            <div class="section">
+                <span class="section-label">메일 본문</span>
                 <button class="btn btn-orange" onclick="copyMail()">메일 본문 복사하기</button>
                 <div class="help-text">복사 후 메일 창에 붙여넣기(Ctrl+V) 하세요.</div>
             </div>
@@ -318,6 +341,29 @@
     <div id="toast">복사 완료!</div>
 
     <script>
+        function generatePw() {
+            const lower = "abcdefghijklmnopqrstuvwxyz";
+            const digits = "0123456789";
+            const specials = "!@#$%^&*";
+            const all = lower + digits + specials;
+
+            const len = Math.floor(Math.random() * 3) + 8;
+            let pwd = "";
+
+            pwd += lower[Math.floor(Math.random() * lower.length)];
+            pwd += digits[Math.floor(Math.random() * digits.length)];
+            pwd += specials[Math.floor(Math.random() * specials.length)];
+
+            for (let i = pwd.length; i < len; i++) {
+                pwd += all[Math.floor(Math.random() * all.length)];
+            }
+
+            pwd = pwd.split('').sort(() => 0.5 - Math.random()).join('');
+
+            document.getElementById('input-password').value = pwd;
+            sync();
+        }
+
         function sync() {
             const company = document.getElementById('input-company').value || '{회사명}';
             const manager = document.getElementById('input-manager').value || '{담당자명}';
